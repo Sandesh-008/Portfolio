@@ -1,0 +1,539 @@
+<!--
+  index.html
+  Single-file responsive portfolio for Sandesh Salokhe
+  - Uses internal CSS and JS
+  - Bootstrap CDN for layout
+  - Google Font: Poppins
+  - Profile image referenced as: MyProfile_pic.jpg
+  - Resume content sourced from uploaded file. See footer for citation marker.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sandesh Salokhe — Portfolio</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ===== Global Styles ===== */
+    :root{
+      --bg: #0f1724; /* deep blue/charcoal */
+      --card: #0b1220;
+      --accent: #6EE7B7; /* mint */
+      --accent-2: #60A5FA; /* blue */
+      --muted: #9aa4b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    html,body{
+      height:100%;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #071029 0%, #081226 60%), radial-gradient(600px 300px at 10% 10%, rgba(96,165,250,0.06), transparent);
+      color: #e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    a { text-decoration: none; color: inherit; }
+    .container-lg { padding-top: 3rem; padding-bottom: 3rem; }
+
+    /* ===== Header (Hero) ===== */
+    header.hero {
+      padding: 2rem 0;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 6px 30px rgba(2,6,23,0.6);
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .profile-photo {
+      width:110px;
+      height:110px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 3px solid rgba(255,255,255,0.06);
+      background: var(--glass);
+      flex-shrink: 0;
+    }
+    .name {
+      font-size: 1.4rem;
+      font-weight:700;
+      letter-spacing: -0.2px;
+    }
+    .tagline {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.15rem;
+    }
+
+    /* ===== Section Cards ===== */
+    section.card-section {
+      margin-top: 2rem;
+    }
+    .glass-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius: 12px;
+      padding: 1.25rem;
+      box-shadow: 0 6px 18px rgba(2,6,23,0.5);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+    h2.section-title {
+      font-weight:700;
+      font-size:1.1rem;
+      margin-bottom: 1rem;
+      display:flex;
+      gap:.6rem;
+      align-items:center;
+    }
+    .muted { color: var(--muted); }
+
+    /* ===== Skills chips ===== */
+    .skill-chip {
+      display:inline-block;
+      margin: 0.25rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.03);
+      font-size:0.9rem;
+    }
+
+    /* ===== Projects ===== */
+    .project-card {
+      transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .28s;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(2,6,23,0.6);
+    }
+    .project-img {
+      height:140px;
+      object-fit:cover;
+      width:100%;
+      background: linear-gradient(90deg, rgba(96,165,250,0.06), rgba(110,231,183,0.03));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:var(--muted);
+      font-size:1.05rem;
+    }
+
+    /* ===== Buttons ===== */
+    .btn-accent {
+      background: linear-gradient(90deg,var(--accent), var(--accent-2));
+      border: none;
+      color: #012;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(96,165,250,0.08);
+    }
+    .btn-outline-light {
+      border: 1px solid rgba(255,255,255,0.08);
+      color: #e6eef8;
+    }
+
+    /* ===== Experience & education list ===== */
+    .timeline-item { padding: .75rem 0; border-left: 2px solid rgba(255,255,255,0.03); margin-left: .5rem; }
+    .timeline-item strong { display:block; font-weight:600; }
+
+    /* ===== Contact form ===== */
+    .form-control, .form-control:focus { background: rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.04); color:inherit; }
+    .form-label { color:var(--muted); font-size: .95rem; }
+
+    /* ===== Footer ===== */
+    footer.site-footer {
+      margin-top: 2.5rem;
+      padding: 1.25rem;
+      text-align:center;
+      color:var(--muted);
+      font-size:0.9rem;
+    }
+
+    /* Responsive tweaks */
+    @media (max-width: 767px){
+      .hero { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .profile-photo { width:96px; height:96px; }
+      .project-img { height:120px; }
+    }
+
+    /* accessible focus ring for interactive elements */
+    a:focus, button:focus, input:focus, textarea:focus { outline: 3px solid rgba(96,165,250,0.18); outline-offset: 3px; border-radius:6px; }
+  </style>
+</head>
+<body>
+
+  <main class="container-lg">
+    <!-- ===== Header / Hero ===== -->
+    <header class="hero" id="home" aria-label="Intro">
+      <div class="hero-card w-100 d-flex flex-column flex-md-row align-items-center">
+        <!-- Profile image; ensure MyProfile_pic.jpg sits in same folder -->
+        <img src="MyProfile_pic.jpg" alt="Sandesh Salokhe profile photo" class="profile-photo shadow-sm" />
+
+        <div class="ms-0 ms-md-3" style="flex:1;">
+          <div class="d-flex align-items-center justify-content-between gap-3">
+            <div>
+              <div class="name">Sandesh Salokhe</div>
+              <div class="tagline">Aspiring Software Developer • Python & Web Development Enthusiast</div>
+            </div>
+
+            <div class="d-flex gap-2 mt-2 mt-md-0">
+              <!-- Social buttons -->
+              <a class="btn btn-outline-light btn-sm" href="https://www.linkedin.com/in/sandeshsalokhe08/" target="_blank" rel="noopener" aria-label="LinkedIn">
+                <!-- Placeholder icon via emoji for accessibility (screen readers still fine) -->
+                LinkedIn
+              </a>
+              <a class="btn btn-outline-light btn-sm" href="https://github.com/Sandesh-008" target="_blank" rel="noopener" aria-label="GitHub">
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          <p class="muted mt-2 mb-2" aria-hidden="false">
+            Karve Nagar, Pune, Maharashtra · <a class="muted" href="tel:+917558454003">(+91) 7558454003</a> ·
+            <a class="muted" href="mailto:sandeshsalokhe68@gmail.com">sandeshsalokhe68@gmail.com</a>
+          </p>
+
+          <div class="mt-2 d-flex gap-2">
+            <a class="btn btn-accent btn-sm" href="#projects" role="button">View Projects</a>
+            <a class="btn btn-outline-light btn-sm" href="#contact" role="button">Contact Me</a>
+            <a class="btn btn-outline-light btn-sm" href="Sandesh Salokhe_Resume..pdf" target="_blank" rel="noopener">View CV</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== About Me ===== -->
+    <section id="about" class="card-section">
+      <div class="glass-card" role="region" aria-labelledby="about-title">
+        <h2 id="about-title" class="section-title">
+          <span>👋</span> About Me
+        </h2>
+        <p class="lead muted" style="margin-bottom: .6rem;">
+          Emerging software developer with a practical mindset and a strong grasp of programming concepts and problem-solving.
+          Focused on building functional systems that emphasize clarity, logic, and user experience. Passionate about turning ideas into structured, maintainable solutions while refining both technical and collaborative skills.
+        </p>
+
+        <!-- Certifications / Objective -->
+        <div class="row mt-3">
+          <div class="col-md-6">
+            <h6 class="mb-1">Certifications</h6>
+            <ul class="muted mb-0">
+              <li>Full Stack Python Developer - Adhyayan Institute, Pune</li>
+              <li>Python & Django REST API Bootcamp - Udemy, Apr 2025</li>
+              <li>Java Programming with JDBC - APTTECH Solutions</li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <h6 class="mb-1">Objective</h6>
+            <p class="muted mb-0">Create maintainable and user-centered software, continue learning modern web stacks, and contribute to impactful projects that solve real user needs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Skills ===== -->
+    <section id="skills" class="card-section" aria-labelledby="skills-title">
+      <div class="glass-card">
+        <h2 id="skills-title" class="section-title">🛠 Technical Skills</h2>
+        <p class="muted">Key languages, frameworks, and tools I work with:</p>
+
+        <div class="mt-2">
+          <div class="mb-2"><strong>Programming Languages</strong></div>
+          <div>
+            <span class="skill-chip">C++</span>
+            <span class="skill-chip">Python</span>
+            <span class="skill-chip">Java</span>
+          </div>
+
+          <div class="mt-3 mb-1"><strong>Web Technologies</strong></div>
+          <div>
+            <span class="skill-chip">React</span>
+            <span class="skill-chip">Django</span>
+            <span class="skill-chip">JavaScript</span>
+            <span class="skill-chip">HTML5</span>
+            <span class="skill-chip">CSS3</span>
+            <span class="skill-chip">Bootstrap</span>
+            <span class="skill-chip">Tailwind CSS</span>
+          </div>
+
+          <div class="mt-3 mb-1"><strong>Databases & Tools</strong></div>
+          <div>
+            <span class="skill-chip">SQLite</span>
+            <span class="skill-chip">MySQL</span>
+            <span class="skill-chip">MongoDB</span>
+            <span class="skill-chip">Git</span>
+            <span class="skill-chip">GitHub</span>
+            <span class="skill-chip">VS Code</span>
+            <span class="skill-chip">PyCharm</span>
+            <span class="skill-chip">PythonAnywhere</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+<section id="projects" class="card-section" aria-labelledby="projects-title">
+  <div class="glass-card">
+    <h2 id="projects-title" class="section-title">🚀 Projects</h2>
+    <p class="muted">Selected projects with short descriptions and tech stacks. Click "Demo" or "Code" to explore more.</p>
+
+    <div class="row g-3 mt-3">
+      <!-- Project 1: ParkNow -->
+      <div class="col-md-4">
+        <article class="project-card glass-card">
+          <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=800&q=80"
+               alt="ParkNow project screenshot (parking management)"
+               class="project-img">
+
+
+          <!-- Short Description -->
+            <h5 class="pt-2">ParkNow</h5>
+          <div class="p-3">
+            <p class="muted small mb-2">A parking management system that allows users to book parking spots and owners to manage spaces in real-time.</p>
+
+            <!-- Tech Used -->
+            <div class="mb-2">
+              <span class="skill-chip">Django</span>
+              <span class="skill-chip">Python</span>
+              <span class="skill-chip">MySQL</span>
+              <span class="skill-chip">Bootstrap</span>
+            </div>
+
+
+            <div class="d-flex gap-2">
+              <a class="btn btn-accent btn-sm" href="https://github.com/Sandesh-008/ParkNow" target="_blank" rel="noopener">View Code</a>
+              <a class="btn btn-outline-light btn-sm" href="https://github.com/Sandesh-008/ParkNow" target="_blank" rel="noopener">Demo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Project 2: FurEverHome -->
+      <div class="col-md-4">
+        <article class="project-card glass-card">
+          <img src="https://images.unsplash.com/photo-1558788353-f76d92427f16?auto=format&fit=crop&w=800&q=80"
+               alt="FurEverHome project screenshot (pet adoption)"
+               class="project-img">
+
+          <!-- Short Description -->
+            <h5 class="pt-2">FurEverHome</h5>
+          <div class="p-3">
+            <p class="muted small mb-2">An online adoption system connecting adopters with pets, providing secure workflows for owners and admins.</p>
+
+            <!-- Tech Used -->
+            <div class="mb-2">
+              <span class="skill-chip">Django</span>
+              <span class="skill-chip">SQLite</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">Bootstrap</span>
+            </div>
+
+
+            <div class="d-flex gap-2">
+              <a class="btn btn-accent btn-sm" href="https://github.com/Sandesh-008/FurEverHome" target="_blank" rel="noopener">View Code</a>
+              <a class="btn btn-outline-light btn-sm" href="https://github.com/Sandesh-008" target="_blank" rel="noopener">Live</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <!-- Project 3: Techfolio -->
+      <div class="col-md-4">
+        <article class="project-card glass-card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=80"
+               alt="Techfolio project screenshot (portfolio website)"
+               class="project-img">
+
+          <!-- Short Description -->
+            <h5 class="pt-2">Techfolio</h5>
+          <div class="p-3">
+            <p class="muted small mb-2">A personal portfolio website to showcase projects, skills, and experiences — fully responsive and mobile-friendly.</p>
+
+            <!-- Tech Used -->
+            <div class="mb-2">
+              <span class="skill-chip">HTML5</span>
+              <span class="skill-chip">Tailwind CSS</span>
+              <span class="skill-chip">JavaScript</span>
+              <span class="skill-chip">GitHub Pages</span>
+            </div>
+
+
+            <div class="d-flex gap-2">
+              <a class="btn btn-accent btn-sm" href="https://github.com/Sandesh-008/Techfolio" target="_blank" rel="noopener">View Code</a>
+              <a class="btn btn-outline-light btn-sm" href="https://sandesh-008.github.io" target="_blank" rel="noopener">Live Demo</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+    <!-- ===== Experience ===== -->
+    <section id="experience" class="card-section" aria-labelledby="experience-title">
+      <div class="glass-card">
+        <h2 id="experience-title" class="section-title">📌 Experience</h2>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="timeline-item" role="article" aria-label="Full Stack Python Developer - Adhyayan Institute, Pune">
+              <strong>Full Stack Python Developer</strong>
+              <div class="muted small">Adhyayan Institute, Pune</div>
+              <div class="muted small">— Training & project work (Python & Django stack)</div>
+            </div>
+
+            <div class="timeline-item" role="article" aria-label="Other projects and freelance work">
+              <strong>Project Work & Freelance</strong>
+              <div class="muted small">Personal & academic projects — Django, React, static hosting</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="timeline-item" role="article" aria-label="Bootcamps and certifications">
+              <strong>Bootcamps & Courses</strong>
+              <div class="muted small">Python & Django REST API Bootcamp — Udemy (Apr 2025)</div>
+              <div class="muted small">Java Programming with JDBC — APTTECH Solutions</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Education ===== -->
+    <section id="education" class="card-section" aria-labelledby="education-title">
+      <div class="glass-card">
+        <h2 id="education-title" class="section-title">🎓 Education</h2>
+
+        <div class="row">
+          <div class="col-md-6">
+            <div class="mb-3">
+              <strong>Bachelor of Technology (B.Tech) — Computer Science & Engineering</strong>
+              <div class="muted small">Shivaji University, Kolhapur (2021 - 2025) · CGPA: 6.5</div>
+            </div>
+
+            <div class="mb-3">
+              <strong>Higher Secondary Certificate</strong>
+              <div class="muted small">Gopal Krishna Gokhale College, Kolhapur (2020 - 2021) · Percentage: 85%</div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="mb-3">
+              <strong>Secondary School Certificate</strong>
+              <div class="muted small">Irwin High School, Kolhapur (2018 - 2019) · Percentage: 71.4%</div>
+            </div>
+
+            <div class="mb-3">
+              <strong>Technical Summary</strong>
+              <div class="muted small">Technologies used in projects: Django, Python, HTML5, CSS3, Bootstrap, JavaScript, MySQL, SQLite</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="card-section" aria-labelledby="contact-title">
+      <div class="glass-card">
+        <h2 id="contact-title" class="section-title">✉️ Contact</h2>
+        <p class="muted">Feel free to reach out — I usually reply within a few days.</p>
+
+        <div class="row">
+          <div class="col-md-6">
+            <!-- Contact details -->
+            <div class="mb-3">
+              <h6 class="mb-1">Direct</h6>
+              <p class="muted mb-0">Email: <a href="mailto:sandeshsalokhe68@gmail.com">sandeshsalokhe68@gmail.com</a></p>
+              <p class="muted mb-0">Phone: <a href="tel:+917558454003">(+91) 7558454003</a></p>
+              <p class="muted mb-0">Location: Karve Nagar, Pune, Maharashtra</p>
+              <div class="mt-2">
+                <a class="btn btn-outline-light btn-sm" href="https://www.linkedin.com/in/sandeshsalokhe08/" target="_blank" rel="noopener">LinkedIn Profile</a>
+                <a class="btn btn-outline-light btn-sm" href="https://github.com/Sandesh-008" target="_blank" rel="noopener">GitHub Profile</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <!-- Simple contact form (mailto used for quick demo; server-side would be recommended in production) -->
+            <form class="needs-validation" novalidate onsubmit="submitContact(event)">
+              <div class="mb-2">
+                <label for="name" class="form-label">Your name</label>
+                <input type="text" id="name" class="form-control" placeholder="Your full name" required>
+                <div class="invalid-feedback">Please enter your name.</div>
+              </div>
+              <div class="mb-2">
+                <label for="email" class="form-label">Email address</label>
+                <input type="email" id="email" class="form-control" placeholder="you@example.com" required>
+                <div class="invalid-feedback">Please enter a valid email.</div>
+              </div>
+              <div class="mb-2">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" class="form-control" rows="4" placeholder="How can I help?" required></textarea>
+                <div class="invalid-feedback">Please enter a message.</div>
+              </div>
+              <button type="submit" class="btn btn-accent">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="site-footer">
+      <div>Made with ❤️ • Sandesh Salokhe</div>
+      <div class="mt-1 muted small">
+        Project summaries are curated from my resume to highlight key contributions and experiences.
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ===== JavaScript: Bootstrap & small interaction script ===== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Small contact form handler (client-side). For production, replace with server endpoint.
+    function submitContact(e){
+      e.preventDefault();
+      const form = e.target;
+      // basic client-side validation (Bootstrap)
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const message = document.getElementById('message');
+
+      if(!name.value.trim() || !email.value.trim() || !message.value.trim()){
+        // show validation visuals
+        [name, email, message].forEach(inp => {
+          if(!inp.value.trim()) inp.classList.add('is-invalid');
+          else inp.classList.remove('is-invalid');
+        });
+        return;
+      }
+
+      // Create mailto link (simple approach) - user will open their email client
+      const subject = encodeURIComponent('Portfolio Inquiry from ' + name.value);
+      const body = encodeURIComponent('Name: ' + name.value + '\\nEmail: ' + email.value + '\\n\\nMessage:\\n' + message.value);
+      const mailto = 'mailto:sandeshsalokhe68@gmail.com?subject=' + subject + '&body=' + body;
+      window.location.href = mailto;
+    }
+
+    // Accessibility: remove invalid state on input
+    document.querySelectorAll('input, textarea').forEach(el => {
+      el.addEventListener('input', () => { el.classList.remove('is-invalid'); });
+    });
+  </script>
+</body>
+</html>
